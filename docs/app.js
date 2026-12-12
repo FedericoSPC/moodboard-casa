@@ -71,9 +71,10 @@ function visible() {
 }
 const count = g => live().filter(i => i.g.includes(g) && vote(i.id).s !== 'no').length;
 function cover(g) { const f = live().find(i => i.g.includes(g) && vote(i.id).s === 'love') || live().find(i => i.g.includes(g) && vote(i.id).s !== 'no'); return f && urls[f.path]; }
+const custom = g => (g.id.startsWith('c-') || g.id.startsWith('r-')) && g.id !== 'c-arte' && g.id !== 'c-fuori';
 function gBtn(g) {
   const c = cover(g.id);
-  return `<button class="g" data-g="${esc(g.id)}" aria-pressed="${grp === g.id}"><span class="sw"${c ? ` style="background-image:url('${esc(c)}')"` : ''}></span>${esc(g.name)}<span class="n">${count(g.id) || ''}</span>${g.id.startsWith('c-') && g.id !== 'c-arte' && g.id !== 'c-fuori' ? `<span class="x" data-delg="${esc(g.id)}" role="button" aria-label="Elimina tema">×</span>` : ''}</button>`;
+  return `<button class="g" data-g="${esc(g.id)}" aria-pressed="${grp === g.id}"><span class="sw"${c ? ` style="background-image:url('${esc(c)}')"` : ''}></span>${esc(g.name)}<span class="n">${count(g.id) || ''}</span>${custom(g) ? `<span class="x" data-delg="${esc(g.id)}" role="button" aria-label="Elimina ${g.kind}">×</span>` : ''}</button>`;
 }
 function othersHtml(id) {
   return members.filter(m => m.email !== me()).map(m => { const v = vote(id, m.email); return v.s ? `<span class="ob ${v.s}">${esc(m.name)}: ${LBL[v.s]}</span>` : ''; }).join('');
@@ -167,7 +168,9 @@ window.addEventListener('drop', e => { if (isFiles(e)) { e.preventDefault(); dra
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-delg]'); if (!t || !$('app').contains(t)) return;
   if (t.dataset.delg) {
-    e.stopPropagation(); const gid = t.dataset.delg;
+    e.stopPropagation(); const gid = t.dataset.delg; const gg = groups.find(g => g.id === gid);
+    const n = images.filter(i => i.g.includes(gid)).length;
+    if (n && !confirm(`Eliminare ${gg ? gg.kind + ' «' + gg.name + '»' : 'questo gruppo'}? Le ${n} foto assegnate restano nel moodboard, solo senza questa ${gg ? gg.kind : 'voce'}.`)) return;
     groups = groups.filter(g => g.id !== gid);
     images.forEach(i => { if (i.g.includes(gid)) setImg(i.id, { g: i.g.filter(x => x !== gid) }); });
     if (grp === gid) grp = null; render();
@@ -199,12 +202,13 @@ $('dnote').addEventListener('input', e => {
   (votes[id] = votes[id] || {})[me()] = { ...vote(id), n };
   clearTimeout(nt); nt = setTimeout(() => setVote(id, { n }), 700);
 });
-$('addf').addEventListener('submit', e => {
-  e.preventDefault(); const n = $('addi').value.trim(); if (!n) return;
-  const g = { id: 'c-' + Date.now().toString(36), name: n, kind: 'tema', sort: 100 };
-  groups.push(g); $('addi').value = ''; render();
+['addr', 'addf'].forEach(fid => $(fid).addEventListener('submit', e => {
+  e.preventDefault(); const f = e.currentTarget, inp = f.querySelector('input'), n = inp.value.trim(); if (!n) return;
+  const kind = f.dataset.kind;
+  const g = { id: (kind === 'stanza' ? 'r-' : 'c-') + Date.now().toString(36), name: n, kind, sort: 100 };
+  groups.push(g); inp.value = ''; render();
   write(() => SB.upsert('groups', [g], 'id'));
-});
+}));
 let dragId = null;
 document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.card'); if (!c) return; dragId = c.dataset.id; c.classList.add('drag'); e.dataTransfer.setData('text/plain', dragId); e.dataTransfer.effectAllowed = 'copy'; });
 document.addEventListener('dragend', () => { document.querySelectorAll('.drag,.over').forEach(x => x.classList.remove('drag', 'over')); dragId = null; });
