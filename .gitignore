@@ -1,0 +1,5 @@
+# dati personali: restano solo sul computer
+supabase/seed.sql
+supabase/scelte-attuali.json
+.DS_Store
+supabase/setup-completo.sql
