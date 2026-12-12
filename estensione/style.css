@@ -1,0 +1,23 @@
+:root{color-scheme:light dark;--bg:light-dark(#f1efea,#191918);--panel:light-dark(#fbfaf7,#232321);--ink:light-dark(#1f1e1c,#ecebe6);--mute:light-dark(#6c6962,#a3a097);--line:light-dark(#dcd8cf,#3a3936);--oak:light-dark(#b9874f,#d3a46c);--pet:light-dark(#1d6266,#5fb3b6);--no:light-dark(#a33a2a,#e2836f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Hanken Grotesk",system-ui,-apple-system,sans-serif}
+main{padding:18px 18px 22px;max-width:520px;margin:0 auto}
+h1{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.ph{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center;min-height:120px}
+.ph img{display:block;max-width:100%;max-height:300px;object-fit:contain}
+.src{font-size:13px;color:var(--mute);margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
+.chips.th button[aria-pressed=true]{background:var(--oak);border-color:var(--oak);color:#1f1e1c}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 10px;font:inherit;resize:vertical}
+.row{display:flex;gap:8px;margin-top:14px}
+.row button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 16px}
+.primary{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important;border-radius:10px;padding:10px 16px;font-weight:600;border:1px solid}
+.primary:disabled{opacity:.6}
+.err{color:var(--no);font-size:13px;padding:8px 10px;margin:0}
+.ok{font-size:16px;font-weight:600;color:var(--pet)}
+.small{font-size:13px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--pet);outline-offset:2px}

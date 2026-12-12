@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>body{width:320px}main{padding:16px}input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;margin-bottom:8px}label{font-size:13px;color:var(--mute)}</style>
+</head>
+<body>
+<main>
+  <h1>Moodboard casa</h1>
+  <form id="lf" hidden>
+    <p class="small">Accedi con lo stesso account del moodboard.</p>
+    <label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+    <div class="row"><button class="primary" id="lb">Entra</button></div>
+    <p class="err" id="lerr"></p>
+  </form>
+  <div id="in" hidden>
+    <p class="small">Fai clic destro su un'immagine in qualsiasi sito e scegli <b>Aggiungi al moodboard casa</b>.</p>
+    <p class="small" id="who"></p>
+    <div class="row"><button class="primary" id="open">Apri il moodboard</button><button id="out">Esci</button></div>
+  </div>
+  <p class="err" id="cfg" hidden>Manca la configurazione in config.js.</p>
+</main>
+<script src="config.js"></script>
+<script src="sb.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

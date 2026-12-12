@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Moodboard casa",
+  "version": "2.0.0",
+  "description": "Clic destro su un'immagine per aggiungerla al moodboard di casa condiviso, con giudizio, stanza, tema e nota.",
+  "permissions": ["contextMenus", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_start", "all_frames": true }
+  ],
+  "action": { "default_title": "Moodboard casa", "default_popup": "popup.html" },
+  "icons": { "128": "icon.png" }
+}

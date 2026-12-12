@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Moodboard casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="login" id="login" hidden>
+  <h1>Moodboard casa</h1>
+  <p class="lead">Accedi con l'email e la password che ti sono state date.</p>
+  <form id="lf">
+    <label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+    <button class="addbtn" id="lb">Entra</button>
+    <p class="err" id="lerr"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header>
+  <div>
+    <h1>Moodboard casa</h1>
+    <p class="lead">Ognuno dà il suo giudizio; stanze e temi sono condivisi. Trascina foto dal computer sulla pagina, o aggiungile dal browser con l'estensione.</p>
+    <p class="who"><span id="whoami"></span><button id="out">Esci</button></p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="bar">
+  <div class="seg" id="fil" role="group" aria-label="Filtra per giudizio">
+    <button data-f="all" aria-pressed="true">Tutte</button>
+    <button data-f="todo" aria-pressed="false">Da vedere</button>
+    <button data-f="love" aria-pressed="false">Sì</button>
+    <button data-f="maybe" aria-pressed="false">Forse</button>
+    <button data-f="no" aria-pressed="false">No</button>
+    <button data-f="both" aria-pressed="false">Piace a tutti</button>
+    <button data-f="trash" aria-pressed="false">Eliminate</button>
+  </div>
+  <div class="seg" id="vw" role="group" aria-label="Vista">
+    <button data-v="grid" aria-pressed="true">Parete</button>
+    <button data-v="groups" aria-pressed="false">Per stanza e tema</button>
+  </div>
+  <label class="addbtn" for="fi" tabindex="0">Aggiungi foto</label><input id="fi" type="file" accept="image/*" multiple hidden>
+  <span class="sync" id="sync">Caricamento…</span>
+</div>
+<div class="wrap">
+  <aside>
+    <h2>Stanze</h2>
+    <div class="glist" id="rooms"></div>
+    <h2>Temi</h2>
+    <div class="glist" id="themes"></div>
+    <form class="add" id="addf"><input id="addi" placeholder="Nuovo tema" aria-label="Nome del nuovo tema" maxlength="40"><button>Aggiungi</button></form>
+    <p class="hint">Clicca una stanza per filtrare. Trascina una foto su una stanza o un tema per assegnarla.</p>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Dettaglio immagine">
+  <div class="box">
+    <div class="big"><img id="bimg" alt=""><button class="nav p" id="prev" aria-label="Precedente">‹</button><button class="nav n" id="next" aria-label="Successiva">›</button></div>
+    <div class="side">
+      <div class="top"><span id="pos"></span><span><button class="dx" id="ddel">Elimina</button> <button class="close" id="close">Chiudi</button></span></div>
+      <h4>Il tuo giudizio</h4>
+      <div class="acts" id="dacts"><button data-s="love">Sì</button><button data-s="maybe">Forse</button><button data-s="no">No</button></div>
+      <div id="dothers"></div>
+      <h4>Stanze</h4>
+      <div class="chips" id="drooms"></div>
+      <h4>Temi</h4>
+      <div class="chips th" id="dthemes"></div>
+      <h4>La tua nota</h4>
+      <textarea id="dnote" placeholder="Cosa ti piace di questa foto?"></textarea>
+      <p class="keys" id="dsrc"></p>
+      <p class="keys">Tastiera: frecce per scorrere, 1 Sì, 2 Forse, 3 No, Esc per chiudere.</p>
+    </div>
+  </div>
+</div>
+<div class="drop" id="drop">Rilascia le foto per aggiungerle</div>
+</div>
+<script src="config.js"></script>
+<script src="sb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
